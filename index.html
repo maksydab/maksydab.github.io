@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Maksydab - portfolio</title>
+    <link rel="stylesheet" href="res/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/visgraph/dist/visgraph.min.js"></script>
+</head>
+<body class="no-scroll">
+    <h1></h1>
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <button id="popup-close" onclick="closePopup()">x</button>
+            <iframe id="popup-frame"></iframe>
+        </div>
+    </div>
+    <a class="link" href="/pages/links.html" style="position:absolute;top:5px;right:5px;">Classical view</a>
+    <canvas id="graph-1" class="fullscreen-cnv"></canvas>
+    
+    <script>
+        var graph;
+        const cnv = document.getElementById("graph-1");
+        function draw(){
+            graph.draw();
+            requestAnimationFrame(draw);
+        }
+        function resize() {
+            cnv.width = window.innerWidth;
+            cnv.height = window.innerHeight;
+        }
+        function show(p) {
+            const popup = document.getElementById("popup");
+            const frame = document.getElementById("popup-frame");
+
+            frame.src = p;
+            frame.onload = () => {
+                frame.contentDocument.body.style.background = "transparent";
+                frame.contentDocument.documentElement.style.background = "transparent";
+            };
+            popup.classList.add("active");
+        }
+
+        function closePopup() {
+            const popup = document.getElementById("popup");
+            const frame = document.getElementById("popup-frame");
+
+            popup.classList.remove("active");
+
+            setTimeout(() => {
+                if (!popup.classList.contains("active")) {
+                    frame.src = "about:blank";
+                }
+            }, 300);
+        }
+        window.onload = () => {
+
+            const gloriousos = new window.Visg.Node(
+                "gloriousOS",
+                window.Visg.graphicUglor(2122,400,400),
+                [],
+                () => {},
+                
+            );
+            const thispage = new window.Visg.Node(
+                "maksydab.github.io",
+                window.Visg.graphicUglor(2122,400,400),
+                [],
+                () => {},
+                
+            );
+            const finished = new window.Visg.Node(
+                "finished",
+                window.Visg.graphicUglor(1269,400,400),
+                [gloriousos,thispage],
+                () => {},
+                32,32,200
+                
+            );
+            const unfinished = new window.Visg.Node(
+                "unfinished",
+                window.Visg.graphicUglor(9118,400,400),
+                [],
+                () => {},
+                32,32,200
+            );
+            const maksydab = new window.Visg.Node(
+                "maksydab",
+                "/res/me.png",
+                [finished,unfinished],
+                () => {
+                    show("/pages/about.html");
+                    console.log("clicked");
+                }
+            );
+            graph = new window.Visg.Graph(
+                [maksydab],
+                cnv,
+                true
+            );
+            draw();
+        };
+        window.addEventListener("resize", () => resize());
+        resize();
+    </script>
+</body>
+</html>

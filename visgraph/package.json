@@ -1,0 +1,25 @@
+
+{
+  "name": "visgraph",
+  "version": "0.0.1",
+  "description": "Lightweight high-performance graph library",
+  "main": "./dist/visgraph.esm.js",
+  "module": "./dist/visgraph.esm.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/visgraph.esm.js"
+    }
+  },
+  "unpkg": "./dist/visgraph.min.js",
+  "jsdelivr": "./dist/visgraph.min.js",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.0.0"
+  }
+}
