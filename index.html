@@ -3,6 +3,7 @@
 <head>
     <title>Maksydab - portfolio</title>
     <link rel="stylesheet" href="res/style.css">
+    <link rel="icon" type="image/png" href="/res/ico.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="/visgraph/dist/visgraph.min.js"></script>
 </head>
@@ -56,24 +57,53 @@
 
             const gloriousos = new window.Visg.Node(
                 "gloriousOS",
-                window.Visg.graphicUglor(2122,400,400),
+                "/res/pictures/gloriousOS.png",
+                [],
+                () => {},
+                117*0.6,80*0.6,90,true
+            );
+            const thispage = new window.Visg.Node(
+                "maksydab.github.io",
+                "/res/ico.png",
                 [],
                 () => {},
                 
             );
-            const thispage = new window.Visg.Node(
-                "maksydab.github.io",
-                window.Visg.graphicUglor(2122,400,400),
+            const boblang = new window.Visg.Node(
+                "Boblang",
+                "/res/pictures/boblang.png",
                 [],
                 () => {},
                 
+            );
+            const catrix = new window.Visg.Node(
+                "Catrix",
+                "/res/pictures/catrix.png",
+                [],
+                () => {},
+                48,48,90,true
+            );
+            const gorgonzola = new window.Visg.Node(
+                "Gorgonzola",
+                "/res/pictures/gorgonzola.png",
+                [],
+                () => {},
+                48,48,90,true
             );
             const finished = new window.Visg.Node(
                 "finished",
                 window.Visg.graphicUglor(1269,400,400),
-                [gloriousos,thispage],
+                [gloriousos,thispage,boblang,catrix,gorgonzola],
                 () => {},
-                32,32,200
+                32,32,300
+                
+            );
+            const socials = new window.Visg.Node(
+                "socials",
+                window.Visg.graphicUglor(1361,400,400),
+                [],
+                () => {},
+                32,32,300
                 
             );
             const unfinished = new window.Visg.Node(
@@ -81,16 +111,17 @@
                 window.Visg.graphicUglor(9118,400,400),
                 [],
                 () => {},
-                32,32,200
+                32,32,300
             );
             const maksydab = new window.Visg.Node(
                 "maksydab",
                 "/res/me.png",
-                [finished,unfinished],
+                [finished,unfinished,socials],
                 () => {
                     show("/pages/about.html");
                     console.log("clicked");
-                }
+                },
+                64,64
             );
             graph = new window.Visg.Graph(
                 [maksydab],
