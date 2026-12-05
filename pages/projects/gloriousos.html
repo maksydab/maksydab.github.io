@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GloriousOS - Maksydab</title>
+    <link rel="stylesheet" href="/res/style.css">
+</head>
+<body>
+
+    <h1>GloriousOS</h1>
+    <img class="img-fit" src="/res/pictures/previews/gloriousos.png">
+    <p>
+        GloriousOS is a custom operating system I developed myself in C. It follows an early AmigaOS-style architecture, where the entire operating system runs from an ISO image loaded into RAM, without actually being written to disk. The filesystem is a separate entity, used exclusively for storing files.
+    </p>
+
+    <p>
+        The OS itself comes with a few programs precompiled into it. Currently, external client programs are not supported due to the complexity of implementing such functionality.
+    </p>
+
+    <h2>Features</h2>
+
+    <ul>
+        <li>Custom filesystem (Glorious Filesystem / GFS)</li>
+        <li>Shell</li>
+        <li>Simple stack-based program buffer for persistence of shell sessions</li>
+        <li>VGA terminal</li>
+    </ul>
+
+    <h2>How to use</h2>
+
+    <p>The preferred way to launch the system is to compile it yourself by running:</p>
+
+    <pre><code class="language-bash">sh run.sh</code></pre>
+
+    <p>To install the required dependencies, use one of the following commands.</p>
+
+    <h3>Arch Linux</h3>
+
+    <pre><code class="language-bash">sudo pacman -S --needed base-devel gcc binutils grub xorriso qemu-system-i386 libisoburn mtools git</code></pre>
+
+    <h3>Debian-based distributions</h3>
+
+    <pre><code class="language-bash">sudo apt install build-essential gcc binutils grub-common grub-pc-bin xorriso qemu-system-x86 mtools make git</code></pre>
+
+    <aside class="warning">
+        <h3>WARNING</h3>
+        <p>
+            <strong>DO NOT RUN THIS ON ANY DISK CONTAINING IMPORTANT DATA!</strong>
+            This kernel will overwrite information present on the disk.
+            You will lose all of it.
+        </p>
+    </aside>
+
+    <p>Alternatively, you can try running GloriousOS in a virtual machine using the bootable ISO provided in the releases. Make sure the virtual machine uses a 32-bit architecture.</p>
+
+    <h2>Recommended specifications</h2>
+
+    <p>GloriousOS is extremely minimal, so the recommended virtual machine specifications are:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Component</th>
+                <th>Recommended amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>RAM</td>
+                <td>16 MB</td>
+            </tr>
+            <tr>
+                <td>CPU</td>
+                <td>i386</td>
+            </tr>
+            <tr>
+                <td>Disk</td>
+                <td>16 MB</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>What users said</h2>
+
+    <blockquote>
+        <p>templeos 2</p>
+        <p>kernel boogaloo</p>
+        <footer>— <cite>Lemion</cite></footer>
+    </blockquote>
+
+    <h1>How it works</h1>
+    <p>This section is intended for people who want to learn more about how this basic operating system functions internally.</p>
+    <h2>GFS (Glorious Filesystem)</h2>
+    <p>Glorious Filesystem is a custom-written filesystem, specifically designed as a wrapper around my ATA driver. It currently does not support partitioning, but has a few interesting design choices.</p>
+
+    <p>
+        The filesystem operates on the basis of blocks. Each block is
+        4 KB in size, but these are not ATA-level blocks. Each block
+        can contain either a directory or a file.
+    </p>
+
+    <p>
+        Apart from standard directory and file blocks, the filesystem
+        also contains a filesystem header block and allocation bitmap blocks.
+    </p>
+
+    <h3>Bitmap block layout</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Offset</th>
+                <th>0</th>
+                <th>4</th>
+                <th>8</th>
+                <th>12</th>
+                <th>16</th>
+                <th>32</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th>Contents</th>
+                <td>Magic</td>
+                <td>Bitmap index</td>
+                <td>First represented block</td>
+                <td>Number of valid bits</td>
+                <td>Reserved</td>
+                <td>Allocation bitmap</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Data block layout</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Offset</th>
+                <th>0</th>
+                <th>4</th>
+                <th>8</th>
+                <th>8 + data block size</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th>Contents</th>
+                <td>next_block</td>
+                <td>used_bytes</td>
+                <td>data[]</td>
+                <td>End of block</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>
+        As you can see, if a file or directory is larger than one block,
+        the filesystem finds another block to store the remaining data.
+        This approach is somewhat wasteful in terms of bits used, but
+        I opted for it because of its simplicity and robustness.
+    </p>
+
+    <h2>Programs</h2>
+
+    <p>
+        The program system uses a stack-based architecture.
+        Memory is currently not managed individually per program,
+        and all programs are precompiled into the kernel.
+    </p>
+
+    <p>
+        Each program is represented by a <code>.c</code> and a
+        <code>.h</code> file containing definitions for three functions:
+        an initialization function, an input function, and an update function.
+    </p>
+
+    <p>
+        The stack-based part comes from the fact that the currently
+        active program is always at the top of the stack. When it gets
+        terminated, the kernel automatically switches back to the
+        program below it, calling that program's input and update
+        functions.
+    </p>
+
+    <p>
+        This architecture allowed me to implement a simple
+        program-based shell.
+    </p>
+
+    <h3>Example</h3>
+
+    <p>Before closing the text editor:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Stack</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Text editor</td>
+                <td>Active</td>
+            </tr>
+            <tr>
+                <td>Shell</td>
+                <td>Suspended</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>After closing the text editor:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Stack</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Shell</td>
+                <td>Active</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>go check it out yourself <a class="link" href="https://github.com/maksydab/gloriousos" target="_blank" rel="noopener noreferrer">here</a></p>
+    <div class="bottom-m"></div>
+</body>
+</html>

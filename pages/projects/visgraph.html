@@ -9,5 +9,27 @@
 </head>
 <body>
     <h1>Visgraph</h1>
+    <h2>What is it?</h2>
+    <p>Visgraph is a visual graph library inspired by <a class="link" href="https://github.com/visjs">vis.js</a> graphs</p>
+    <h2>How it works</h2>
+    <p>It's a rather simple class based typescript library, you can make a root node that can have children, children can be shared between nodes, there may be multiple root nodes. It is old browser friendly as uses basic canvas 2D API rather than modern wasm/webgl APIs.</p>
+    <p>To get it running in browser i used a minifed js based version of the typescript library. The library entrypoints are then mounted on window.Visg for easy interface for example</p>
+    <code>const node = new window.Visg.Node(
+    "Node",
+    "/res/me.png",
+    [node1,node2],
+    () => {
+        console.log("clicked");
+    },
+    64,64,200,true
+);
+graph = new window.Visg.Graph(
+    [node],
+    cnv,
+    true
+);</code>
+<p>The first field in the node definition is a title, second one is url to image, this support base64. third is list of children nodes, fourth is onclick event basically. Fifth and sixth is the width & height, seventh is The distance the node wants to be from its parent, and last argument is whether it should hide the edge behind the node.</p>
+
+
 </body>
 </html>

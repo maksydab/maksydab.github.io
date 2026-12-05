@@ -101,3 +101,125 @@ body{
 .m-6{
     margin:6px;
 }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #555;
+}
+code {
+    display: block;
+    background: #18191e9f;
+    color: #e0e0e0;
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    overflow-x: auto;
+    box-shadow: 0 4px 12px #00000030;
+}
+blockquote {
+    border-left: 3px solid #888;
+    padding-left: 16px;
+    margin-left: 0;
+    background-color: #18191e91;
+}
+.bottom-m{
+    height:256px;
+}
+.inp{
+  background-color: rgb(22, 24, 28);
+  border: 1px solid #b2b8d050;
+  color: rgb(225, 229, 238);
+  padding:8px;
+  border-radius: 2px;
+}
+.inp:-webkit-autofill,
+.inp:-webkit-autofill:hover, 
+.inp:-webkit-autofill:focus, 
+.inp:-webkit-autofill:active{
+  
+  -webkit-text-fill-color: #b2b8d050;
+  -webkit-box-shadow: 0 0 0 30px #b2b8d050 inset !important;
+  -webkit-text-fill-color: rgb(22, 24, 28) !important;
+}
+.inp:focus {
+  outline: 1px solid #b2b8d050;
+  outline-offset: 1px;
+  border-color: #b2b8d050;
+}
+.inp::-webkit-inner-spin-button,
+.inp::-webkit-outer-spin-button {
+    opacity: 1;
+    cursor: pointer;
+    filter: brightness(0.45);
+}
+
+.inp {
+    color-scheme: dark;
+}
+.full-w{
+    width:98%;
+}
+.btn {
+    background-color: rgb(22, 24, 28);
+    color: rgb(225, 229, 238);
+    padding: 8px;
+    border: 1px solid #686b7a;
+    border-radius: 2px;
+    transition: ease 0.1s;
+}
+
+.btn:hover {
+    cursor: pointer;
+    background-color: #686b7a;
+    border-color: #686b7a;
+    color: rgb(22, 24, 28);
+}
+
+.btn:active {
+    background-color: #8e96ad70;
+    border-color: #8e96ad70;
+    color: rgb(22, 24, 28);
+}
+
+.btn:disabled {
+    border-color: #303138;
+    color: #777e8b;
+    background-color: rgb(22, 24, 28);
+}
+
+.btn:disabled:hover {
+    cursor: not-allowed;
+    background-color: rgb(22, 24, 28);
+    border-color: #b2b8d025;
+    color: #777e8b;
+}
+
+.ghost-btn {
+    background-color: transparent !important;
+    color: rgb(225, 229, 238);
+    padding: 8px;
+    border: none !important;
+    border-radius: 2px;
+    transition: ease 0.1s;
+}
+
+.ghost-btn:hover {
+    cursor: pointer;
+    background-color: #b2b8d050 !important;
+    color: rgb(22, 24, 28);
+}
+
+.ghost-btn:active {
+    background-color: #8e96ad70 !important;
+    color: rgb(22, 24, 28);
+}

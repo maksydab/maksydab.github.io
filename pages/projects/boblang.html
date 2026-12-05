@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Maksydab - portfolio</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/res/style.css">
+    <link rel="icon" type="image/png" href="/res/ico.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<h1>Boblang</h1>
+it's a compiled dynamically typed programming language
+
+
+with features such as:
+<ul>
+<li>functions</li>
+<li>variables</li>
+<li>classes</li>
+<li>basically all modern day language features</li>
+</ul>
+<p>Example code</p>
+<code>
+print("think of a number between 0 and 100")
+print("i'll guess it, tho you need to tell me if im right or not")
+
+low = 0
+high = 100
+guesses = 0
+
+while True:
+    guess = (low + high) // 2
+    guesses = guesses + 1
+    print("Is your number", guess, "?")
+
+    answer = input("(h)igher, (l)ower, (c)orrect: ")
+
+    if answer == "c":
+        if guesses == 1:
+            print("got it on the first try")
+        else:
+            print("got it in", guesses, "guesses")
+        break
+    elif answer == "h":
+        low = guess + 1
+    elif answer == "l":
+        high = guess - 1
+    else:
+        print("please answer h, l, or c.")
+        guesses = guesses - 1
+
+    if low > high:
+        print("you changed your number")
+        break
+</code><br>
+<p>go check it out yourself <a class="link" href="https://github.com/maksydab/boblang" target="_blank" rel="noopener noreferrer">here</a></p>
+<div class="bottom-m"></div>
+</body>
+</html>

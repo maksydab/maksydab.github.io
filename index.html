@@ -59,13 +59,20 @@
                 "gloriousOS",
                 "/res/pictures/gloriousOS.png",
                 [],
-                () => {},
+                () => {show("/pages/projects/gloriousos.html")},
                 117*0.6,80*0.6,90,true
+            );
+            const icongen = new window.Visg.Node(
+                "Visgraph icon demo",
+                window.Visg.graphicUglor(16793,400,400),
+                [],
+                () => {window.open("/pages/fun/icongen.html")},
+                
             );
             const thispage = new window.Visg.Node(
                 "maksydab.github.io",
                 "/res/ico.png",
-                [],
+                [icongen],
                 () => {show("/pages/projects/maksydabgithubio.html");},
                 
             );
@@ -73,28 +80,28 @@
                 "Boblang",
                 "/res/pictures/boblang.png",
                 [],
-                () => {},
+                () => {show("/pages/projects/boblang.html")},
                 
             );
             const catrix = new window.Visg.Node(
                 "Catrix",
                 "/res/pictures/catrix.png",
                 [],
-                () => {},
+                () => {show("/pages/projects/catrix.html")},
                 48,48,90,true
             );
             const gorgonzola = new window.Visg.Node(
                 "Gorgonzola",
                 "/res/pictures/gorgonzola.png",
                 [],
-                () => {},
+                () => {show("/pages/projects/gorgonzola.html")},
                 48,48,90,true
             );
             const visgraph = new window.Visg.Node(
                 "Visgraph",
                 "/res/pictures/visgraph.svg",
                 [],
-                () => {},
+                () => {show("/pages/projects/visgraph.html")},
                 48,48,90,true
             );
             const finished = new window.Visg.Node(
@@ -109,21 +116,21 @@
                 "Itch.io",
                 "/res/pictures/icons/itch.png",
                 [],
-                () => {},
+                () => {window.open("https://maksydab.itch.io", "_blank");},
                 48,48,90,true
             );
             const github = new window.Visg.Node(
                 "Github",
                 "/res/pictures/icons/github.png",
                 [],
-                () => {},
+                () => {window.open("https://github.com/maksydab", "_blank");},
                 48,48,90,true
             );
             const youtube = new window.Visg.Node(
                 "youtube",
                 "/res/pictures/icons/youtube.png",
                 [],
-                () => {},
+                () => {window.open("https://youtube.com/@maksydab", "_blank");},
                 109*0.45,86*0.45,90,true
             );
             const socials = new window.Visg.Node(

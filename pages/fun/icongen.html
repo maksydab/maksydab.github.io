@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Maksydab - Icon gen</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <link rel="stylesheet" href="/res/style.css">
+    <script src="/visgraph/dist/visgraph.min.js"></script>
+</head>
+<body>
+    <h1>Icon generator</h1>
+
+    <div style="max-width: 512px;">
+        <img id="preview" class="img-fit" alt="Generated icon">
+        <br>
+
+        <label for="width">Width:</label>
+        <input id="width" type="number" class="inp full-w" value="400">
+        <br>
+
+        <label for="height">Height:</label>
+        <input id="height" type="number" class="inp full-w" value="400">
+        <br>
+
+        <label for="seed">Seed:</label>
+        <input id="seed" type="number" class="inp full-w" value="1234">
+        <br>
+        <br>
+        <button class="btn" id="generate">generate</button>
+        <button class="btn" id="random">generate random</button>
+    </div>
+
+    <script>
+        const seedInput = document.getElementById("seed");
+        const preview = document.getElementById("preview");
+
+        function generate() {
+            const width = Number(document.getElementById("width").value);
+            const height = Number(document.getElementById("height").value);
+            const seed = Number(seedInput.value);
+
+            const result = window.Visg.graphicUglor(
+                seed,
+                width,
+                height
+            );
+
+            preview.src = result;
+        }
+
+        function generateRandom() {
+            seedInput.value = Math.floor(Math.random() * 2147483647);
+            generate();
+        }
+        window.addEventListener("DOMContentLoaded", generateRandom);
+        document.getElementById("generate").addEventListener("click", generate);
+        document.getElementById("random").addEventListener("click", generateRandom);
+    </script>
+</body>
+</html>

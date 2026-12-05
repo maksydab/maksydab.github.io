@@ -49,7 +49,7 @@ function gen_sector(seed:number,ctx:CanvasRenderingContext2D|null,cnv:HTMLCanvas
             ctx.fill();
             ctx.fillStyle=asc
             ctx.beginPath();
-            ctx.arc(cnv.width/2,cnv.height/2, (cnv.width/(3-1/(rg2+1))), 0, Math.PI * 2);
+            ctx.arc(cnv.width/2,cnv.height/2, (cnv.width/(3-1.1/(rg2+1))), 0, Math.PI * 2);
             ctx.fill();
         }
     }

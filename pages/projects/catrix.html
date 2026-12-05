@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catrix - Maksydab</title>
+    <link rel="stylesheet" href="/res/style.css">
+</head>
+<body>
+
+    <h1>Catrix</h1>
+
+    <p>
+        Catrix is a simple C-based terminal communicator.
+        Nothing fancy: no message history, no fancy graphics.
+        Just a lightweight communication tool.
+    </p>
+
+    <h2>Philosophy</h2>
+
+    <p>
+        This communication app is unlike most others. It doesn't have
+        any built-in channels or anything of that sort. Instead, it is
+        intended to be used more like a walkie-talkie rather than a
+        centrally hosted messaging application.
+    </p>
+
+    <p>
+        Thanks to this design, all messaging activity is separated
+        through the emergent behaviour of independent servers,
+        rather than having everything hosted on one big server.
+    </p>
+
+    <p>
+        To support this design decision, the server and client are
+        bundled into a single binary instead of being distributed
+        as two separate programs. This makes hosting easier.
+    </p>
+
+    <p>
+        The application was designed primarily for communication
+        over internal networks, but it should also work over the
+        wider internet.
+    </p>
+
+    <h2>Features</h2>
+
+    <ul>
+        <li>Custom TCP protocol with asymmetric encryption for message bodies</li>
+        <li>Image encoding into Braille-based ASCII art</li>
+        <li>
+            Anti-hijacking authentication system: clients receive a unique
+            hash associated with their username, which an attacker cannot
+            obtain without being the first to claim that username in a session
+        </li>
+        <li>TUI system with live rendering of some UI elements</li>
+        <li>Simple customization system</li>
+    </ul>
+
+    <h2>Usage</h2>
+
+    <h3>How to run</h3>
+
+    <p>
+        To run Catrix, you can either execute the provided script:
+    </p>
+
+    <pre><code class="language-bash">sh run.sh</code></pre>
+
+    <p>
+        Alternatively, if you have already compiled the program,
+        you can run the binary directly:
+    </p>
+
+    <pre><code class="language-bash">./main</code></pre>
+
+    <p>
+        The program accepts several command-line flags.
+    </p>
+
+    <h4>Hosting a server</h4>
+
+    <p>
+        To start the application in server mode, simply use:
+    </p>
+
+    <pre><code class="language-bash">./main -s</code></pre>
+
+    <h4>Connecting as a client</h4>
+
+    <p>
+        To connect as a client, you need to provide a username,
+        server IP address, and port:
+    </p>
+
+    <pre><code class="language-bash">./main -c USERNAME -i 127.0.0.1 -p 5000</code></pre>
+
+    <p>For example:</p>
+
+    <pre><code class="language-bash">sh run.sh -c BOB___ -i 127.0.0.1 -p 5000</code></pre>
+
+    <p>
+        Catrix currently requires Linux to run.
+    </p>
+
+    <h3>Actual usage</h3>
+
+    <p>
+        To use this application, you need to remember three
+        very important things:
+    </p>
+
+    <ol>
+        <li>
+            <strong>TAB</strong> is used to switch between menus and input fields.
+        </li>
+        <li>
+            <strong>ENTER</strong> is used to submit whatever you're currently working on.
+        </li>
+        <li>
+            <strong>ARROW KEYS</strong> are used to navigate and move things around.
+        </li>
+    </ol>
+
+    <h2>How it was made</h2>
+
+    <p>
+        Catrix was written in C using only system-provided libraries,
+        with the exception of stb_image.h, provided by
+        the <a class="link" href="https://github.com/nothings/stb" target="_blank"
+        rel="noopener noreferrer">stb</a> project.
+    </p>
+    <p>go check it out yourself <a class="link" href="https://github.com/maksydab/catrix" target="_blank" rel="noopener noreferrer">here</a></p>
+</body>
+</html>
