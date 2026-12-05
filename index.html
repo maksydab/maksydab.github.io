@@ -66,7 +66,7 @@
                 "maksydab.github.io",
                 "/res/ico.png",
                 [],
-                () => {},
+                () => {show("/pages/projects/maksydabgithubio.html");},
                 
             );
             const boblang = new window.Visg.Node(
@@ -90,18 +90,46 @@
                 () => {},
                 48,48,90,true
             );
+            const visgraph = new window.Visg.Node(
+                "Visgraph",
+                "/res/pictures/visgraph.svg",
+                [],
+                () => {},
+                48,48,90,true
+            );
             const finished = new window.Visg.Node(
                 "finished",
                 window.Visg.graphicUglor(1269,400,400),
-                [gloriousos,thispage,boblang,catrix,gorgonzola],
+                [gloriousos,thispage,boblang,catrix,gorgonzola,visgraph],
                 () => {},
                 32,32,300
                 
             );
+            const itch = new window.Visg.Node(
+                "Itch.io",
+                "/res/pictures/icons/itch.png",
+                [],
+                () => {},
+                48,48,90,true
+            );
+            const github = new window.Visg.Node(
+                "Github",
+                "/res/pictures/icons/github.png",
+                [],
+                () => {},
+                48,48,90,true
+            );
+            const youtube = new window.Visg.Node(
+                "youtube",
+                "/res/pictures/icons/youtube.png",
+                [],
+                () => {},
+                109*0.45,86*0.45,90,true
+            );
             const socials = new window.Visg.Node(
                 "socials",
                 window.Visg.graphicUglor(1361,400,400),
-                [],
+                [itch,github,youtube],
                 () => {},
                 32,32,300
                 

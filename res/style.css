@@ -29,7 +29,7 @@ body{
 
     z-index: 1000;
 
-    background: #0000005c;
+    background: #00000091;
     overflow: hidden;
 
     transform: translateX(-100%);
@@ -82,4 +82,22 @@ body{
     .popup.active {
         width: 100vw;
     }
+}
+.img-fit{
+    border-radius: 4px;
+    width:100%;
+    max-width:650px;
+}
+.img-fit-small{
+    border-radius: 4px;
+    width:20%;
+    aspect-ratio: 1/1;
+    object-fit: contain;
+    max-width:650px;
+}
+.flex{
+    display:flex;
+}
+.m-6{
+    margin:6px;
 }
