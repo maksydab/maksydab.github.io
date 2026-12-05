@@ -152,6 +152,7 @@ export class Graph {
         this.acnv.addEventListener("gesturechange", (e) => e.preventDefault());
         this.acnv.addEventListener("gestureend", (e) => e.preventDefault());
         this.acnv.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
+        this.acnv.addEventListener("pointermove", this.handlePointerHover);
     }
 
     private handleWheel = (e: WheelEvent) => {
@@ -256,7 +257,14 @@ export class Graph {
 
         this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     };
+    private handlePointerHover = (e: PointerEvent) => {
+        if (e.pointerType !== "mouse") return;
 
+        const p = this.toWorld(e.clientX, e.clientY);
+        const node = this.getNodeAt(p.x, p.y);
+
+        this.acnv.style.cursor = node ? "pointer" : "default";
+    };
     private handlePointerUp = (e: PointerEvent) => {
         if (e.type === "pointerup" &&this.pressedNode &&!this.pointerMoved &&this.pointers.size === 1) {
             this.pressedNode.onclick();

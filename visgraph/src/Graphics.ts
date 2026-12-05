@@ -107,3 +107,96 @@ export function graphicUglor(seed:number,sx:number,sy:number){
     cnv.remove()
     return strurl;
 }
+export function graphicMormor(seed:number,sx:number,sy:number){
+    const cnv:HTMLCanvasElement = document.createElement("canvas");
+    cnv.width=sx;
+    cnv.height=sy;
+
+    const may_ctx = cnv.getContext('2d');
+    if (!may_ctx){
+        throw new Error("couldn't initialize canvas context");
+    }
+
+    const ctx = may_ctx;
+    const size = 10;
+    const half = size / 2;
+    const cellW = sx / size;
+    const cellH = sy / size;
+    const baseColor = rancolor(seed);
+    const inverseColor = invertcolor(baseColor);
+    const grid:boolean[][] = Array.from(
+        {length:size},
+        () => Array(size).fill(false)
+    );
+    for(let y=0;y<half;y++){
+        for(let x=0;x<half;x++){
+            const alive = random(seed + y*100 + x*17,0,100) < 48;
+            grid[y][x] = alive;
+            grid[y][size-1-x] = alive;
+            grid[size-1-y][x] = alive;
+            grid[size-1-y][size-1-x] = alive;
+        }
+    }
+    for(let generation=0;generation<4;generation++){
+        const next:boolean[][] = Array.from(
+            {length:size},
+            () => Array(size).fill(false)
+        );
+
+        for(let y=0;y<half;y++){
+            for(let x=0;x<half;x++){
+                let neighbors = 0;
+
+                for(let dy=-1;dy<=1;dy++){
+                    for(let dx=-1;dx<=1;dx++){
+                        if(dx===0 && dy===0) continue;
+
+                        const nx=x+dx;
+                        const ny=y+dy;
+
+                        if(
+                            nx>=0 && nx<size &&
+                            ny>=0 && ny<size &&
+                            grid[ny][nx]
+                        ){
+                            neighbors++;
+                        }
+                    }
+                }
+                const alive = grid[y][x];
+                const value = alive
+                    ? neighbors >= 2 && neighbors <= 6
+                    : neighbors >= 3 && neighbors <= 5;
+
+                next[y][x] = value;
+
+                next[y][size-1-x] = value;
+                next[size-1-y][x] = value;
+                next[size-1-y][size-1-x] = value;
+            }
+        }
+        for(let y=0;y<size;y++){
+            grid[y] = next[y];
+        }
+    }
+    ctx.fillStyle=baseColor;
+    ctx.fillRect(0,0,sx,sy);
+    for(let y=0;y<size;y++){
+        for(let x=0;x<size;x++){
+            if(grid[y][x]){
+                ctx.fillStyle=inverseColor;
+                ctx.fillRect(
+                    x*cellW,
+                    y*cellH,
+                    Math.ceil(cellW),
+                    Math.ceil(cellH)
+                );
+            }
+        }
+    }
+
+    const strurl=cnv.toDataURL();
+    cnv.remove();
+
+    return strurl;
+}

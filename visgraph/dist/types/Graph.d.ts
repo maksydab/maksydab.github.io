@@ -64,6 +64,7 @@ export declare class Graph {
     private handleWheel;
     private handlePointerDown;
     private handlePointerMove;
+    private handlePointerHover;
     private handlePointerUp;
     private getNodeAt;
     private scaleX;
