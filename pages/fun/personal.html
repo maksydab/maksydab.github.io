@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Maksydab - personal</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Pixeab';
+            src: url('/res/fonts/PIXEAB__.TTF') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        * {
+            -webkit-font-smoothing: none;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: geometricPrecision;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --main:#46425e ;
+            --main-s:#2c2a3b ;
+            --accent: #ff6973;
+            --accent-weak: #ff6973;
+            --secondary: #15788c;
+            --secondary-weak: #00b9be;
+            --background: #ffeecc;
+        }
+
+        html, body {
+            background-color: var(--main-s);
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .box {
+            position: absolute;
+            padding: 12px;
+            background: var(--main);
+            color: var(--background);
+            border: 5px solid var(--main-s);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+            transition:
+                left 0.4s cubic-bezier(.2,.8,.2,1),
+                top 0.4s cubic-bezier(.2,.8,.2,1),
+                width 0.4s cubic-bezier(.2,.8,.2,1),
+                height 0.4s cubic-bezier(.2,.8,.2,1),
+                border-radius 0.4s cubic-bezier(.2,.8,.2,1);
+            will-change: left, top, width, height;
+        }
+
+        .box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .box a {
+            color: inherit;
+        }
+
+        .box.focused {
+            z-index: 100;
+            cursor: default;
+        }
+
+        .box.squished {
+            z-index: 1;
+        }
+
+        @media (max-width: 700px) {
+            .box {
+                border-width: 3px;
+                border-radius: 8px;
+            }
+        }
+        .nopad{
+            padding: 0;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+            gap: 12px;
+            width: 100%;
+        }
+
+        .grid img {
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+        .start{
+            align-items: start;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box medium">
+        <div>
+            <h1>About me</h1>
+            <p>Some informal details about me, like more details about my passions, and some more stuff i like</p>
+        </div>
+
+    </div>
+    
+    <div class="box medium">
+        <div>
+            <h1>Bioengineering</h1>
+            <p>I am passionate about bioengineering, as it's I believe the most advanced form of engineering there is. But sadly it is a very pricy hobby to have so most i have is online content.</p>
+        </div>
+    </div>
+    <div class="box big start" style=" padding-top:40px; overflow-y: scroll;">
+        <div>
+            <h1>Fav games</h1>
+            <div class="grid">
+                <img title="Silksong" alt="Silksong" src="/res/pictures/personal/skong.png">
+                <img title="War selection" alt="War selection" src="/res/pictures/personal/war_of_selection.png">
+                <img title="Forts" alt="Forts" src="/res/pictures/personal/forts.png" >
+            </div>
+        </div>
+    </div>
+    <div class="box small nopad"><img src="/res/me.png"></div>
+    <div class="box medium">e</div>
+    <div class="box medium">f</div>
+    <div class="box medium">g</div>
+    <div class="box small"><a href="/">back</a></div>
+
+    <script src="/res/scripts/boxes.js"></script>
+</body>
+</html>

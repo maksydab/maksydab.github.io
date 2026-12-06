@@ -28,7 +28,15 @@
         <label for="seed">Seed:</label>
         <input id="seed" type="number" class="inp full-w" value="1234">
         <br>
+
+        <label for="graphicType">Algorithm type:</label>
+        <select id="graphicType" class="inp full-w">
+            <option value="uglor">Uglor</option>
+            <option value="mormor">Mormor</option>
+        </select>
         <br>
+        <br>
+
         <button class="btn" id="generate">generate</button>
         <button class="btn" id="random">generate random</button>
     </div>
@@ -36,17 +44,33 @@
     <script>
         const seedInput = document.getElementById("seed");
         const preview = document.getElementById("preview");
+        const graphicType = document.getElementById("graphicType");
 
         function generate() {
             const width = Number(document.getElementById("width").value);
             const height = Number(document.getElementById("height").value);
             const seed = Number(seedInput.value);
 
-            const result = window.Visg.graphicUglor(
-                seed,
-                width,
-                height
-            );
+            let result;
+
+            switch (graphicType.value) {
+                case "mormor":
+                    result = window.Visg.graphicMormor(
+                        seed,
+                        width,
+                        height
+                    );
+                    break;
+
+                case "uglor":
+                default:
+                    result = window.Visg.graphicUglor(
+                        seed,
+                        width,
+                        height
+                    );
+                    break;
+            }
 
             preview.src = result;
         }
@@ -55,9 +79,13 @@
             seedInput.value = Math.floor(Math.random() * 2147483647);
             generate();
         }
+
         window.addEventListener("DOMContentLoaded", generateRandom);
+
         document.getElementById("generate").addEventListener("click", generate);
         document.getElementById("random").addEventListener("click", generateRandom);
+
+        graphicType.addEventListener("change", generate);
     </script>
 </body>
 </html>

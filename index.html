@@ -69,13 +69,7 @@
                 () => {window.open("/pages/fun/icongen.html")},
                 
             );
-            const thispage = new window.Visg.Node(
-                "maksydab.github.io",
-                "/res/ico.png",
-                [icongen],
-                () => {show("/pages/projects/maksydabgithubio.html");},
-                
-            );
+
             const boblang = new window.Visg.Node(
                 "Boblang",
                 "/res/pictures/boblang.png",
@@ -90,6 +84,7 @@
                 () => {show("/pages/projects/catrix.html")},
                 48,48,90,true
             );
+            
             const gorgonzola = new window.Visg.Node(
                 "Gorgonzola",
                 "/res/pictures/gorgonzola.png",
@@ -100,14 +95,21 @@
             const visgraph = new window.Visg.Node(
                 "Visgraph",
                 "/res/pictures/visgraph.svg",
-                [],
+                [icongen],
                 () => {show("/pages/projects/visgraph.html")},
                 48,48,90,true
+            );
+            const thispage = new window.Visg.Node(
+                "maksydab.github.io",
+                "/res/ico.png",
+                [icongen,visgraph],
+                () => {show("/pages/projects/maksydabgithubio.html");},
+                
             );
             const finished = new window.Visg.Node(
                 "finished",
                 window.Visg.graphicUglor(1269,400,400),
-                [gloriousos,thispage,boblang,catrix,gorgonzola,visgraph],
+                [gloriousos,thispage,boblang,catrix,gorgonzola],
                 () => {},
                 32,32,300
                 
@@ -141,10 +143,28 @@
                 32,32,300
                 
             );
+            const echo = new window.Visg.Node(
+                "Echo",
+                window.Visg.graphicMormor(11282,400,400),
+                [],
+                () => {window.location.href = "https://github.com/maksydab/echo";}
+            )
+            const ske = new window.Visg.Node(
+                "Skemorphic",
+                window.Visg.graphicMormor(91132,400,400),
+                [],
+                () => {window.location.href = "https://github.com/maksydab/echo";}
+            )
+            const Silverware = new window.Visg.Node(
+                "Silverware",
+                window.Visg.graphicMormor(9145,400,400),
+                [],
+                () => {window.location.href = "https://github.com/maksydab/Silverware";}
+            )
             const unfinished = new window.Visg.Node(
                 "unfinished",
                 window.Visg.graphicUglor(9118,400,400),
-                [],
+                [ske,echo,Silverware],
                 () => {},
                 32,32,300
             );

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Maksydab - portfolio</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/res/style.css">
+    <link rel="icon" type="image/png" href="/res/ico.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<h1>Gorgonzola</h1>
+
+    <p>
+        This is a cellular automaton, often called a
+        Falling sand cellular automaton, based on a predefined
+        set of rules it performs various simulations. Normally you run
+        those types of things on CPU, but in this project the entire thing
+        from the UI to the simulation is in a compute shader.
+        So why is there main.c? you may ask, it's there to
+        init the shader, as shader on it's own cannot create the window.
+    </p>
+    <img class="img-fit" src="/res/pictures/previews/gorgonzola.png">
+    <h2>How to run it?</h2>
+
+    <p>
+        To run it you just launch the binary provided in releases,
+        app. It must be in same folder as
+        sim.comp file, otherwise it won't turn on,
+        your system also must support OpenGL for it to work.
+    </p>
+
+    <h2>Features</h2>
+
+    <p>
+        This project is fairly interesting as it contains many types
+        of materials that interact with each other:
+    </p>
+
+    <ul>
+        <li>Sand - classic of the said Falling sand cellular automaton genre</li>
+        <li>Water - a liquid that can spread in all directions that aren't above it's current level, it can be boiled</li>
+        <li>Steam - a gas that originates from water being boiled</li>
+        <li>Wood - a solid that can be easily ignited</li>
+        <li>Steel - a solid that can only be damaged by acid</li>
+        <li>Acid - dissolves steel, wood, sand but not glass</li>
+        <li>Glass - comes from melting sand</li>
+        <li>Plant - spreads in water</li>
+        <li>Ice - comes from taking water below certain temperature as you may already know.</li>
+        <li>Fire - the main source of heat at your disposal</li>
+    </ul>
+
+    <p>Additional features:</p>
+
+    <ul>
+        <li>Switching the display buffers - just press keyboard key s. It cycles.</li>
+        <li>Temperature simulation - comes with heat transfer</li>
+        <li>Eraser - the first button, it allows to get rid of any material</li>
+    </ul>
+
+    <h2>Why is it interesting</h2>
+
+    <p>
+        In normal CPU based cellular automaton, each cell is simulated
+        one by one deciding where it wants to end up, but on a GPU,
+        each cell decides about itself at the same time, essentially
+        meaning if you have a sand and it has an empty cell below it
+        it doesn't clear itself then set the cell below it to sand.
+        The sand cell sets itself to empty, and then when the time comes
+        for the cell below it, the cell below it sees that it's empty
+        and above is a sand cell so it sets itself to sand cell,
+        this means the simulation needs to be deterministic.
+    </p>
+
+    <p>
+        The entire undertaking was fairly challenging considering
+        the difficulty of compute shaders in themselves, and making
+        sure all states are deterministic and defined.
+    </p>
+
+</body>
+</html>
+
