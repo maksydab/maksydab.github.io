@@ -1,10 +1,13 @@
+
 <!DOCTYPE html>
 <html>
 <head>
     <title>Maksydab - personal</title>
     <link rel="icon" href="data:,">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/png" href="/res/ico.png">
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" rel="stylesheet">
     <style>
         @font-face {
@@ -60,6 +63,32 @@
                 height 0.4s cubic-bezier(.2,.8,.2,1),
                 border-radius 0.4s cubic-bezier(.2,.8,.2,1);
             will-change: left, top, width, height;
+            min-width: 0;
+            min-height: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .box > div {
+            min-width: 0;
+            max-width: 100%;
+            max-height: 100%;
+            overflow-wrap: anywhere;
+        }
+
+        .box h1 {
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            font-size: clamp(14px, 5vw, 2em);
+        }
+
+        .box p,
+        .box small,
+        .box a,
+        .box td,
+        .box th {
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            word-wrap: break-word;
         }
 
         .box img {
@@ -87,9 +116,11 @@
                 border-radius: 8px;
             }
         }
-        .nopad{
+
+        .nopad {
             padding: 0;
         }
+
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
@@ -104,7 +135,8 @@
             border-radius: 8px;
             display: block;
         }
-        .start{
+
+        .start {
             align-items: start;
         }
     </style>
@@ -114,33 +146,129 @@
     <div class="box medium">
         <div>
             <h1>About me</h1>
-            <p>Some informal details about me, like more details about my passions, and some more stuff i like</p>
+            <small>Cheese/Cheddar</small><br>
+            <p>Some informal details about me, like my passions and some more stuff I like</p>
         </div>
-
     </div>
-    
+
     <div class="box medium">
         <div>
             <h1>Bioengineering</h1>
-            <p>I am passionate about bioengineering, as it's I believe the most advanced form of engineering there is. But sadly it is a very pricy hobby to have so most i have is online content.</p>
+            <p>I am passionate about bioengineering, as I believe it's the most advanced form of engineering there is. But sadly, it is a very pricey hobby to have, so all I have is online content.</p>
         </div>
     </div>
-    <div class="box big start" style=" padding-top:40px; overflow-y: scroll;">
+
+    <div class="box big start" style="padding-top:40px; overflow-y: scroll;">
         <div>
             <h1>Fav games</h1>
+            <p>These are the games I play and enjoy the most</p><br>
             <div class="grid">
                 <img title="Silksong" alt="Silksong" src="/res/pictures/personal/skong.png">
                 <img title="War selection" alt="War selection" src="/res/pictures/personal/war_of_selection.png">
-                <img title="Forts" alt="Forts" src="/res/pictures/personal/forts.png" >
+                <img title="Forts" alt="Forts" src="/res/pictures/personal/forts.png">
+                <img title="Dead Cells" alt="Dead cells" src="/res/pictures/personal/dead.png">
+                <img title="Rounds" alt="Rounds" src="/res/pictures/personal/rounds.png">
+                <img title="Bopl battle" alt="Bopl battle" src="/res/pictures/personal/bopl.png">
+                <img title="Powder Toy" alt="Powder Toy" src="/res/pictures/personal/powder_toy.png">
+                <img title="People Playground" alt="People Playground" src="/res/pictures/personal/people.png">
             </div>
         </div>
     </div>
+
     <div class="box small nopad"><img src="/res/me.png"></div>
-    <div class="box medium">e</div>
-    <div class="box medium">f</div>
-    <div class="box medium">g</div>
+
+    <div class="box medium">
+        <div>
+            <h1>My setup</h1>
+            <p>Stuff I use to create, hardware and software alike</p><br>
+            <table>
+                <tbody>
+                    <tr>
+                        <th>CPU</th>
+                        <td>Ryzen 7 5700</td>
+                    </tr>
+                    <tr>
+                        <th>GPU</th>
+                        <td>Nvidia RTX 3060 12GB</td>
+                    </tr>
+                    <tr>
+                        <th>RAM</th>
+                        <td>32 GiB DDR4</td>
+                    </tr>
+                    <tr>
+                        <th>OS</th>
+                        <td>Arch Linux</td>
+                    </tr>
+                    <tr>
+                        <th>IDE</th>
+                        <td>VS Code</td>
+                    </tr>
+                    <tr>
+                        <th>DE</th>
+                        <td>GNOME</td>
+                    </tr>
+                    <tr>
+                        <th>DISP</th>
+                        <td>60Hz Generic Samsung</td>
+                    </tr>
+                    <tr>
+                        <th>ART</th>
+                        <td>Aseprite</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="box medium">
+        <div>
+            <h1>Game-dev</h1>
+            <p>My adventure with game development was my first introduction to programming as a whole. The program I used at first was a small visual programming engine like Scratch, but a bit more advanced. Now I work in Godot, though I haven't managed to finish and make any game playable yet.</p>
+        </div>
+    </div>
+
+    <div class="box medium">
+        <div>
+            <h1>Music</h1>
+            <p>These are some of my fav artists/songs:</p>
+            <p><a href="https://open.spotify.com/artist/13kMpt8IdcHcdxPLcJrgU2">Christopher Larkin</a></p>
+            <a href="https://open.spotify.com/artist/0YC192cP3KPCRWx8zr8MfZ">Hans Zimmer</a>
+            <p><a href="https://open.spotify.com/track/1j8nEnYhowaJRq5aZD35mo">Glory to Arstotzka</a> - by <a href="https://open.spotify.com/artist/78f89mbowbxt39ctuqX8bM">Lucas Pope</a></p>
+            <a href="https://open.spotify.com/artist/3B8Bws0xi45LCMW42h8jys">Yoann Laulan</a><br>
+            <p><a href="https://open.spotify.com/track/3FUw3zUo4bmETWb15jk3oY">Experience</a> - by <a href="https://open.spotify.com/artist/0e2JUvil990IURjsq2PmqP">Anna Lapwood</a></p>
+            <p><a href="https://open.spotify.com/track/3dPQuX8Gs42Y7b454ybpMR">Seven Nation Army</a> - by <a href="https://open.spotify.com/track/3dPQuX8Gs42Y7b454ybpMR">The White Stripes</a></p>
+        </div>
+    </div>
+
     <div class="box small"><a href="/">back</a></div>
 
+    <script>
+        function fitBoxText() {
+            document.querySelectorAll('.box:not(.nopad)').forEach(box => {
+                const content = box.querySelector(':scope > div');
+                if (!content) return;
+
+                const elements = content.querySelectorAll('h1, p, small, td, th');
+
+                elements.forEach(el => {
+                    el.style.fontSize = '';
+                    let size = parseFloat(getComputedStyle(el).fontSize);
+
+                    while (
+                        size > 10 &&
+                        (el.scrollHeight > el.clientHeight + 1 ||
+                         el.scrollWidth > el.clientWidth + 1)
+                    ) {
+                        size -= 1;
+                        el.style.fontSize = size + 'px';
+                    }
+                });
+            });
+        }
+
+        window.addEventListener('load', fitBoxText);
+        window.addEventListener('resize', fitBoxText);
+    </script>
     <script src="/res/scripts/boxes.js"></script>
 </body>
 </html>

@@ -168,10 +168,19 @@
                 () => {},
                 32,32,300
             );
+            const personal = new window.Visg.Node(
+                "Informal website",
+                "/res/pictures/personal/personal.png",
+                [],
+                () => {
+                    window.location.href="/pages/fun/personal.html"
+                },
+                40,40
+            );
             const maksydab = new window.Visg.Node(
                 "maksydab",
                 "/res/me.png",
-                [finished,unfinished,socials],
+                [finished,unfinished,socials,personal],
                 () => {
                     show("/pages/about.html");
                     console.log("clicked");
